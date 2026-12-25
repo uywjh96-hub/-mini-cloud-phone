@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Cloud Phone v2.0</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101426;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  background: #191f38;
+  text-align: center;
+  border-bottom: 1px solid #343c60;
+}
+header h1 {
+  color: #8c83ff;
+  font-size: 23px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 18px;
+}
+.card {
+  background: #1c2440;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.status {
+  text-align: center;
+  font-size: 19px;
+  color: #ffbd55;
+  padding: 15px;
+}
+.screen {
+  background: #080b16;
+  height: 220px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #858ba6;
+  text-align: center;
+  border: 1px solid #41476a;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: #6458e8;
+}
+.stop { background: #d84959; }
+.restart { background: #d18a35; }
+.connect { background: #168b72; }
+.disconnect { background: #515c78; }
+.info {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #343c60;
+}
+.notice {
+  color: #ffc66e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  color: #8289a5;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>☁ MINI CLOUD PHONE</h1>
+<p>Cloud Android Management v2.0</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>📱 Virtual Android</h3>
+
+<div class="status" id="status">
+● OFFLINE
+</div>
+
+<div class="screen" id="screen">
+<div>
+☁️<br><br>
+ANDROID CLOUD<br>
+NOT CONNECTED
+</div>
+</div>
+
+<button onclick="start()">START</button>
+<button class="stop" onclick="stopCloud()">STOP</button>
+<button class="restart" onclick="restart()">RESTART</button>
+<button class="connect" onclick="connect()">CONNECT</button>
+<button class="disconnect" onclick="disconnect()">DISCONNECT</button>
+</div>
+
+<div class="card">
+<h3>⚙️ Device Information</h3>
+
+<div class="info">
+<span>Android</span>
+<span>Not configured</span>
+</div>
+
+<div class="info">
+<span>RAM target</span>
+<span>4 GB</span>
+</div>
+
+<div class="info">
+<span>CPU target</span>
+<span>4 Cores</span>
+</div>
+
+<div class="info">
+<span>Storage target</span>
+<span>32 GB</span>
+</div>
+</div>
+
+<div class="card">
+<h3>⏱️ Cloud Runtime</h3>
+<div class="status" id="timer">00:00:00</div>
+<p class="notice">
+Timer chỉ hoạt động trong phiên trình duyệt.
+Chưa phải bộ đếm thời gian của máy chủ Cloud.
+</p>
+</div>
+
+<div class="card">
+<h3>📡 Server Information</h3>
+<p id="server">Server: NOT CONNECTED</p>
+<p class="notice">
+Đây là phiên bản giao diện thử nghiệm.
+Cần kết nối máy chủ Android thật để chạy game.
+</p>
+</div>
+
+</div>
+
+<footer>
+MINI CLOUD PHONE v2.0
+</footer>
+
+<script>
+let running = false;
+let connected = false;
+let seconds = 0;
+let clock = null;
+
+function update() {
+ document.getElementById("status").innerText =
+ running ? "● DEMO RUNNING" : "● OFFLINE";
+
+ document.getElementById("server").innerText =
+ running ? "Server: DEMO MODE" : "Server: NOT CONNECTED";
+}
+
+function start() {
+ running = true;
+ seconds = 0;
+ clearInterval(clock);
+ clock = setInterval(() => {
+  seconds++;
+  let h = String(Math.floor(seconds / 3600)).padStart(2,'0');
+  let m = String(Math.floor(seconds % 3600 / 60)).padStart(2,'0');
+  let s = String(seconds % 60).padStart(2,'0');
+  document.getElementById("timer").innerText = h+":"+m+":"+s;
+ },1000);
+ update();
+}
+
+function stopCloud() {
+ running = false;
+ connected = false;
+ clearInterval(clock);
+ seconds = 0;
+ document.getElementById("timer").innerText = "00:00:00";
+ update();
+}
+
+function restart() {
+ stopCloud();
+ start();
+}
+
+function connect() {
+ if (!running) {
+  alert("Hãy bật hệ thống trước!");
+  return;
+ }
+ alert("Chưa kết nối máy chủ Android thật.");
+}
+
+function disconnect() {
+ connected = false;
+ alert("Đã ngắt kết nối giao diện. Máy chủ thật chưa được cấu hình.");
+}
+</script>
+
+</body>
+</html>
